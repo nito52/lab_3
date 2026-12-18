@@ -1,0 +1,40 @@
+package com.example.lab_3.ui.screens.product
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.navigation.toRoute
+import com.example.lab_3.data.ProductCatalog
+import com.example.lab_3.model.Product
+import com.example.lab_3.navigation.ProductDetails
+
+class ProductViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
+
+    private val productId: Int = savedStateHandle.toRoute<ProductDetails>().productId
+
+    val product: Product? = ProductCatalog.findById(productId)
+
+    var quantity by mutableIntStateOf(1)
+        private set
+
+    var isFavorite by mutableStateOf(false)
+        private set
+
+    val totalPrice: Int
+        get() = (product?.price ?: 0) * quantity
+
+    fun increaseQuantity() {
+        quantity++
+    }
+
+    fun decreaseQuantity() {
+        if (quantity > 1) quantity--
+    }
+
+    fun toggleFavorite() {
+        isFavorite = !isFavorite
+    }
+}
